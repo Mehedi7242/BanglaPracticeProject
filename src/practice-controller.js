@@ -70,13 +70,17 @@ export function initializePractice() {
     return banglaDigits.format(value);
   }
 
-  function setElapsedTime() {
+  function getElapsedTime() {
     const seconds = timerStartedAt === null
       ? 0
       : Math.floor((Date.now() - timerStartedAt) / 1000);
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
-    timeValue.textContent = `${formatDigits(minutes).padStart(2, "০")}:${formatDigits(remainingSeconds).padStart(2, "০")}`;
+    return `${formatDigits(minutes).padStart(2, "০")}:${formatDigits(remainingSeconds).padStart(2, "০")}`;
+  }
+
+  function setElapsedTime() {
+    timeValue.textContent = getElapsedTime();
   }
 
   function startTimer() {
@@ -155,8 +159,9 @@ export function initializePractice() {
       && correctCount === targetCharacters.length;
 
     if (isComplete) {
+      setElapsedTime();
       stopTimer();
-      practiceMessage.textContent = "চমৎকার! বাক্যটি নির্ভুলভাবে শেষ করেছেন।";
+      practiceMessage.textContent = `চমৎকার! সময় ${timeValue.textContent}। পরের বাক্য নিতে “নতুন বাক্য” চাপুন।`;
       practiceMessage.classList.add("is-complete");
       nextCharacter.textContent = "✓";
       renderKeyHint(keyboardVisual, keyHint, targetCharacters.length, null);
