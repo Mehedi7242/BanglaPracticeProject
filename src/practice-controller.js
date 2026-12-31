@@ -3,13 +3,14 @@ import { translateBijoyInput } from "./bijoy-input.js";
 import {
   renderKeyHint,
   renderTarget,
-  renderUpcomingCharacters,
+  renderWordContext,
   setKeyboardDisplay
 } from "./practice-ui.js";
 
 const banglaDigits = new Intl.NumberFormat("bn-BD", { maximumFractionDigits: 0 });
 
-function getActiveWordRange(targetCharacters, typedCharacters) {
+function getWordRanges(targetCharacters) {
+  const ranges = [];
   let start = 0;
 
   while (start < targetCharacters.length) {
@@ -24,13 +25,21 @@ function getActiveWordRange(targetCharacters, typedCharacters) {
       end += 1;
     }
 
-    const wordIsCorrect = typedCharacters.length >= end
-      && targetCharacters
-        .slice(start, end)
-        .every((character, offset) => typedCharacters[start + offset] === character);
-
-    if (!wordIsCorrect) return { start, end };
+    ranges.push({ start, end });
     start = end;
+  }
+
+  return ranges;
+}
+
+function getActiveWordRange(targetCharacters, typedCharacters, wordRanges) {
+  for (const range of wordRanges) {
+    const wordIsCorrect = typedCharacters.length >= range.end
+      && targetCharacters
+        .slice(range.start, range.end)
+        .every((character, offset) => typedCharacters[range.start + offset] === character);
+
+    if (!wordIsCorrect) return range;
   }
 
   return null;
@@ -48,8 +57,10 @@ export function initializePractice() {
   const nextCharacter = document.querySelector("#next-character");
   const keyHint = document.querySelector("#key-hint");
   const keyboardVisual = document.querySelector("#keyboard-visual");
+  const keyboardGuide = document.querySelector(".keyboard-guide");
   const keyboardLayoutSwitch = document.querySelector(".keyboard-layout-switch");
-  const upcomingCharacters = document.querySelector("#upcoming-characters");
+  const keyboardStickyToggle = document.querySelector("#keyboard-sticky-toggle");
+  const wordContextSuggestions = document.querySelector("#word-context-suggestions");
   const progressValue = document.querySelector("#progress-value");
   const accuracyValue = document.querySelector("#accuracy-value");
   const timeValue = document.querySelector("#time-value");
@@ -61,6 +72,7 @@ export function initializePractice() {
   const changeSampleButton = document.querySelector("#change-sample-button");
 
   let targetCharacters = [];
+  let targetKeySequence = { strokes: [], hasUnmappedCharacter: false };
   let practiceSamples = [];
   let selectedSampleIndex = -1;
   let timerStartedAt = null;
@@ -100,33 +112,68 @@ export function initializePractice() {
     if (!bijoyInputMode.checked) return practiceInput.value;
 
     const translatedText = translateBijoyInput(bijoyPracticeInput.value);
-    bijoyOutput.textContent = translatedText || "—";
+    bijoyOutput.value = translatedText || "—";
     return translatedText;
   }
 
   function renderHints(typedCharacters) {
-    const activeWord = getActiveWordRange(targetCharacters, typedCharacters);
+    const wordRanges = getWordRanges(targetCharacters);
+    const activeWord = getActiveWordRange(targetCharacters, typedCharacters, wordRanges);
+    const activeWordIndex = activeWord
+      ? wordRanges.findIndex(({ start }) => start === activeWord.start)
+      : -1;
+    const previousWord = activeWordIndex > 0 ? wordRanges[activeWordIndex - 1] : null;
+    const nextWord = activeWordIndex >= 0 ? wordRanges[activeWordIndex + 1] || null : null;
     const wordText = activeWord
       ? targetCharacters.slice(activeWord.start, activeWord.end).join("")
       : "";
     const wordSequence = activeWord
       ? getWordKeySequence(targetCharacters, activeWord)
       : null;
+    const typedTargetIndex = Math.min(typedCharacters.length, targetCharacters.length);
+    const isWaitingForSpace = activeWord
+      && typedTargetIndex < activeWord.start
+      && /^\s+$/u.test(targetCharacters[typedTargetIndex] || "");
+    const keyHintSequence = isWaitingForSpace
+      ? getWordKeySequence(targetCharacters, {
+        start: typedTargetIndex,
+        end: activeWord.start
+      })
+      : wordSequence;
+    const keyHintLabel = isWaitingForSpace ? "Space" : wordText;
+    const precedingKeyCount = activeWord
+      ? getWordKeySequence(targetCharacters, {
+        start: 0,
+        end: isWaitingForSpace ? typedTargetIndex : activeWord.start
+      }).strokes.length
+      : 0;
+    const typedKeyCount = Array.from(bijoyPracticeInput.value).length;
+    let typedCharacterEnd = activeWord ? activeWord.start : 0;
+
+    while (
+      activeWord
+      && typedCharacterEnd < activeWord.end
+      && typedCharacterEnd < typedCharacters.length
+      && typedCharacters[typedCharacterEnd] === targetCharacters[typedCharacterEnd]
+    ) {
+      typedCharacterEnd += 1;
+    }
+
+    const typedCharacterKeyCount = activeWord
+      ? getWordKeySequence(targetCharacters, {
+        start: activeWord.start,
+        end: typedCharacterEnd
+      }).strokes.length
+      : 0;
+    const currentStrokeIndex = bijoyInputMode.checked
+      ? typedKeyCount - precedingKeyCount
+      : isWaitingForSpace ? 0 : typedCharacterKeyCount;
 
     nextCharacter.textContent = activeWord
       ? wordText
       : targetCharacters.length === 0 ? "—" : "✓";
-    renderKeyHint(keyboardVisual, keyHint, targetCharacters.length, wordSequence, wordText);
-
-    let upcomingStart = activeWord ? activeWord.end : typedCharacters.length;
-    while (upcomingStart < targetCharacters.length && /^\s+$/u.test(targetCharacters[upcomingStart])) {
-      upcomingStart += 1;
-    }
-
-    renderUpcomingCharacters(
-      upcomingCharacters,
-      targetCharacters.slice(upcomingStart, upcomingStart + 6)
-    );
+    renderKeyHint(keyboardVisual, keyHint, targetCharacters.length, keyHintSequence, keyHintLabel, currentStrokeIndex);
+    renderWordContext(wordContextSuggestions, targetCharacters, previousWord, nextWord);
   }
 
   function updatePractice() {
@@ -138,9 +185,14 @@ export function initializePractice() {
       if (typedCharacters[index] === targetCharacters[index]) correctCount += 1;
     }
 
+    const usesBijoyKeyProgress = bijoyInputMode.checked
+      && !targetKeySequence.hasUnmappedCharacter
+      && targetKeySequence.strokes.length > 0;
     const progress = targetCharacters.length === 0
       ? 0
-      : Math.min(100, Math.floor((typedCharacters.length / targetCharacters.length) * 100));
+      : usesBijoyKeyProgress
+        ? Math.min(100, Math.floor((Array.from(bijoyPracticeInput.value).length / targetKeySequence.strokes.length) * 100))
+        : Math.min(100, Math.floor((typedCharacters.length / targetCharacters.length) * 100));
     const accuracy = typedCharacters.length === 0
       ? null
       : Math.round((correctCount / typedCharacters.length) * 100);
@@ -165,7 +217,6 @@ export function initializePractice() {
       practiceMessage.classList.add("is-complete");
       nextCharacter.textContent = "✓";
       renderKeyHint(keyboardVisual, keyHint, targetCharacters.length, null);
-      upcomingCharacters.replaceChildren();
     } else {
       practiceMessage.classList.remove("is-complete");
       practiceMessage.textContent = typedCharacters.length > targetCharacters.length
@@ -178,9 +229,10 @@ export function initializePractice() {
 
   function resetPractice(focusPracticeInput = true) {
     targetCharacters = splitGraphemes(sampleInput.value.trim());
+    targetKeySequence = getWordKeySequence(targetCharacters, { start: 0, end: targetCharacters.length });
     practiceInput.value = "";
     bijoyPracticeInput.value = "";
-    bijoyOutput.textContent = "—";
+    bijoyOutput.value = "—";
     timerStartedAt = null;
     stopTimer();
     setElapsedTime();
@@ -242,7 +294,6 @@ export function initializePractice() {
   bijoyInputMode.addEventListener("change", () => {
     const useBijoyInput = bijoyInputMode.checked;
     practiceInput.hidden = useBijoyInput;
-    bijoyPracticeInput.hidden = !useBijoyInput;
     bijoyPreview.hidden = !useBijoyInput;
     bijoyHelp.hidden = !useBijoyInput;
     timerStartedAt = null;
@@ -261,7 +312,11 @@ export function initializePractice() {
     setKeyboardDisplay(keyboardVisual, keyboardLayoutSwitch, selectedOption.value);
     updatePractice();
   });
+  keyboardStickyToggle.addEventListener("change", () => {
+    keyboardGuide.classList.toggle("is-sticky", keyboardStickyToggle.checked);
+  });
 
+  keyboardGuide.classList.toggle("is-sticky", keyboardStickyToggle.checked);
   resetPractice(false);
   loadPracticeSamples();
 }

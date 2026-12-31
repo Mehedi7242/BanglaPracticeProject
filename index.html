@@ -86,9 +86,9 @@
               <span>Bijoy English keys</span>
               <strong id="key-hint">—</strong>
             </div>
-            <div class="upcoming-row">
-              <span class="upcoming-label">পরবর্তী ৬টি অক্ষর ও কী</span>
-              <div id="upcoming-characters" class="upcoming-characters" lang="bn" aria-label="পরের অক্ষরগুলো"></div>
+            <div class="word-context-row">
+              <span class="upcoming-label">আগের ও পরের শব্দের কী</span>
+              <div id="word-context-suggestions" class="word-context-suggestions" aria-label="আগের ও পরের শব্দের কী"></div>
             </div>
           </section>
 
@@ -101,10 +101,15 @@
               </label>
             </div>
             <textarea id="practice-input" class="practice-input" rows="5" lang="bn" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="এখানে বাংলা টাইপ করুন…" aria-label="এখানে বাংলা টাইপ করুন"></textarea>
-            <textarea id="bijoy-practice-input" class="practice-input" rows="5" lang="en" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Bijoy keys লিখুন, যেমন j = ক…" aria-label="Bijoy English keys দিয়ে টাইপ করুন" hidden></textarea>
-            <div id="bijoy-preview" class="bijoy-preview" lang="bn" hidden>
-              <span class="bijoy-preview-label">বাংলা আউটপুট</span>
-              <p id="bijoy-output" class="bijoy-output">—</p>
+            <div id="bijoy-preview" class="bijoy-input-pair" hidden>
+              <label class="bijoy-input-column" for="bijoy-practice-input">
+                <span class="bijoy-input-label">English keys</span>
+                <textarea id="bijoy-practice-input" class="practice-input" rows="5" lang="en" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Bijoy keys লিখুন, যেমন j = ক…" aria-label="Bijoy English keys দিয়ে টাইপ করুন"></textarea>
+              </label>
+              <label class="bijoy-input-column" for="bijoy-output">
+                <span class="bijoy-input-label">বাংলা output</span>
+                <textarea id="bijoy-output" class="practice-input bijoy-output" rows="5" lang="bn" aria-label="Bijoy key-এর বাংলা output" readonly>—</textarea>
+              </label>
             </div>
             <p id="bijoy-help" class="bijoy-help" hidden>ইঙ্গিতের ক্রমে English keys চাপুন। Shift দরকার হলে বড় হাতের অক্ষর লিখুন, যেমন Shift + N-এর জন্য N।</p>
             <p id="practice-message" class="practice-message" aria-live="polite">শুরু করতে উপরের বাক্যটি অনুশীলন করুন।</p>
@@ -115,29 +120,35 @@
           <div class="keyboard-guide-heading">
             <div>
               <h3 id="keyboard-heading">Bijoy keyboard</h3>
-              <p>গাঢ় সবুজে প্রথম কী, হালকা সবুজে পরের কী-গুলো</p>
+              <p>হলুদে পরের কী, হালকা সবুজে তার পরের কী-গুলো</p>
             </div>
-            <fieldset class="keyboard-layout-switch">
-              <legend class="visually-hidden">Keyboard labels</legend>
-              <label class="keyboard-layout-option">
-                <input type="radio" name="keyboard-display" value="english" checked>
-                <span>English</span>
+            <div class="keyboard-guide-controls">
+              <fieldset class="keyboard-layout-switch">
+                <legend class="visually-hidden">Keyboard labels</legend>
+                <label class="keyboard-layout-option">
+                  <input type="radio" name="keyboard-display" value="english" checked>
+                  <span>English</span>
+                </label>
+                <label class="keyboard-layout-option">
+                  <input type="radio" name="keyboard-display" value="bangla">
+                  <span>বাংলা</span>
+                </label>
+                <label class="keyboard-layout-option">
+                  <input type="radio" name="keyboard-display" value="both">
+                  <span>Both</span>
+                </label>
+                <span class="keyboard-layout-thumb" aria-hidden="true"></span>
+              </fieldset>
+              <label class="keyboard-sticky-toggle" for="keyboard-sticky-toggle">
+                <input id="keyboard-sticky-toggle" type="checkbox" checked>
+                <span>Stick to bottom</span>
               </label>
-              <label class="keyboard-layout-option">
-                <input type="radio" name="keyboard-display" value="bangla">
-                <span>বাংলা</span>
-              </label>
-              <label class="keyboard-layout-option">
-                <input type="radio" name="keyboard-display" value="both">
-                <span>Both</span>
-              </label>
-              <span class="keyboard-layout-thumb" aria-hidden="true"></span>
-            </fieldset>
+            </div>
           </div>
           <div class="keyboard-viewport">
             <div id="keyboard-visual" class="keyboard-visual" role="img" aria-label="Bijoy English keyboard; current key highlighted">
               <div class="keyboard-row keyboard-row-number">
-              <kbd class="keycap keycap-wide" aria-hidden="true"><span class="keycap-english">~</span><span class="keycap-bangla-legend">—</span></kbd>
+              <kbd class="keycap keycap-wide" data-key="`"><span class="keycap-english">~</span><span class="keycap-bangla-legend">—</span></kbd>
               <kbd class="keycap" data-key="1"><span class="keycap-english">1</span><span class="keycap-bangla-legend">১ / !</span></kbd>
               <kbd class="keycap" data-key="2"><span class="keycap-english">2</span><span class="keycap-bangla-legend">২ / @</span></kbd>
               <kbd class="keycap" data-key="3"><span class="keycap-english">3</span><span class="keycap-bangla-legend">৩ / #</span></kbd>

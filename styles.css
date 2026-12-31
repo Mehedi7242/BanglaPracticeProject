@@ -370,12 +370,19 @@ h2 {
 }
 
 .target-text {
-  min-height: 88px;
+  min-height: 36px;
   margin: 19px 0 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
   color: #a7ada5;
   font-size: clamp(16px, 1.15vw, 19px);
   line-height: 2;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.target-text::-webkit-scrollbar {
+  display: none;
 }
 
 .target-text .correct {
@@ -429,59 +436,13 @@ h2 {
   font-size: 9px;
 }
 
-.upcoming-row {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 7px;
-  margin-top: 13px;
-}
-
-.upcoming-characters {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.upcoming-key-card {
-  display: flex;
-  min-width: 0;
-  min-height: 43px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 4px 2px;
-  overflow: hidden;
-  border: 1px solid #e8ece4;
-  border-radius: 4px;
-  background: #fff;
-  color: #6c776e;
-  text-align: center;
-}
-
-.upcoming-character-value {
-  font-size: 12px;
-  line-height: 1.2;
-}
-
-.upcoming-key-value {
-  max-width: 100%;
-  overflow: hidden;
-  color: #899289;
-  font-family: "Segoe UI", sans-serif;
-  font-size: 8px;
-  line-height: 1.15;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .upcoming-label {
   text-align: center;
 }
 
 .english-key-hint {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -495,6 +456,84 @@ h2 {
   font-family: "Segoe UI", sans-serif;
   font-size: 11px;
   font-weight: 700;
+}
+
+.english-key-hint .key-sequence {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.key-sequence-stroke {
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.key-sequence-stroke.is-current {
+  border-color: #b78416;
+  background: #ffe77a;
+  color: #49350a;
+  box-shadow: 0 0 0 2px rgba(242, 201, 76, .28);
+}
+
+.key-sequence-arrow {
+  color: #929990;
+}
+
+.word-context-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.word-context-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.word-context-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid #e8ece4;
+  border-radius: 6px;
+  background: #fff;
+  text-align: center;
+}
+
+.word-context-label {
+  color: #8a938b;
+  font-size: 9px;
+}
+
+.word-context-value {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.word-context-keys {
+  max-width: 100%;
+  overflow: hidden;
+  color: #899289;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .input-panel {
@@ -541,29 +580,39 @@ h2 {
   transition: border-color .2s, box-shadow .2s;
 }
 
-.bijoy-preview {
-  min-height: 123px;
-  flex: 1;
+.bijoy-input-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
   margin-top: 13px;
-  padding: 12px;
-  border: 1px solid #e9ece5;
-  border-radius: 7px;
-  background: white;
 }
 
-.bijoy-preview-label {
+.bijoy-input-pair[hidden] {
+  display: none;
+}
+
+.bijoy-input-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bijoy-input-label {
   color: #8a928a;
   font-size: 10px;
 }
 
+.bijoy-input-pair .practice-input {
+  height: 123px;
+  min-height: 123px;
+  margin-top: 0;
+  resize: none;
+}
+
 .bijoy-output {
-  min-height: 72px;
-  margin: 4px 0 0;
-  color: var(--ink);
-  font-size: clamp(16px, 1.15vw, 19px);
-  line-height: 1.9;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
+  background: #f7f9f5;
 }
 
 .bijoy-help {
@@ -596,11 +645,42 @@ h2 {
   background: #fafbf7;
 }
 
+.keyboard-guide.is-sticky {
+  position: sticky;
+  bottom: 8px;
+  z-index: 5;
+  box-shadow: 0 6px 22px rgba(37, 58, 39, .14);
+}
+
 .keyboard-guide-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.keyboard-guide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.keyboard-sticky-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #6f7a70;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.keyboard-sticky-toggle input {
+  margin: 0;
+  accent-color: #6a9c71;
 }
 
 .keyboard-guide-heading h3 {
@@ -827,18 +907,18 @@ h2 {
 }
 
 .keycap.is-current {
-  border-color: #6a9c71;
+  border-color: #b78416;
   border-bottom-width: 1px;
-  background: #dcebdc;
-  box-shadow: 0 2px 0 #a9c5a9, 0 0 0 2px rgba(106, 156, 113, .12);
-  color: #205a3e;
+  background: linear-gradient(180deg, #fff19a, #f4cf4e);
+  box-shadow: 0 2px 0 #c49625, 0 0 0 3px rgba(242, 201, 76, .38), 0 0 14px rgba(224, 175, 40, .35);
+  color: #49350a;
   font-weight: 700;
-  transform: translateY(2px);
+  transform: translateY(2px) scale(1.04);
 }
 
 .keycap.is-current .keycap-english,
 .keycap.is-current .keycap-bangla-legend {
-  color: #205a3e;
+  color: #49350a;
 }
 
 .keycap.is-following {
@@ -937,10 +1017,6 @@ h2 {
   .target-panel,
   .input-panel {
     min-height: 205px;
-  }
-
-  .upcoming-characters {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .keyboard-visual {
@@ -1130,8 +1206,7 @@ h2 {
     margin: 14px 0 10px;
   }
 
-  .practice-input,
-  .bijoy-preview {
+  .practice-input {
     min-height: 108px;
   }
 
@@ -1203,8 +1278,7 @@ h2 {
     margin: 10px 0 8px;
   }
 
-  .practice-input,
-  .bijoy-preview {
+  .practice-input {
     min-height: 96px;
   }
 
@@ -1303,28 +1377,9 @@ h2 {
     margin-top: 6px;
   }
 
-  .upcoming-row {
-    gap: 5px;
-    margin-top: 8px;
-  }
-
-  .upcoming-characters {
-    gap: 3px;
-  }
-
-  .upcoming-key-card {
-    min-height: 32px;
-    padding: 2px;
-  }
-
-  .practice-input,
-  .bijoy-preview {
+  .practice-input {
     min-height: 84px;
     margin-top: 8px;
-  }
-
-  .bijoy-output {
-    min-height: 42px;
   }
 
   .keyboard-guide {

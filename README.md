@@ -7,10 +7,14 @@ keyboard to find the corresponding keys.
 ## Features
 
 - Editable sample text and live typing feedback.
-- Optional Bijoy English-key input with live Bangla output; a system Bangla keyboard is not required in this mode.
+- Optional Bijoy English-key input with live Bangla output shown side-by-side in equally sized text areas; a system Bangla keyboard is not required in this mode.
 - Word-level Bijoy key sequences that remain visible until the word is correct.
+- Keyboard highlights advance through keys as Bijoy strokes are typed, or through Bangla graphemes as they are entered.
+- The practice hints include the previous and next word with their Bijoy key sequences.
+- In Bijoy input mode, the active key advances with each keystroke and the progress bar tracks key-level progress.
+- The target sentence stays on one auto-scrolling line; a toggle controls whether the visual keyboard sticks to the viewport bottom.
 - A physical-style keyboard with English, Bangla, and combined key-label views.
-- Current and upcoming key highlights, progress, accuracy, and elapsed time.
+- Full active-word key sequences with a per-stroke highlight, progress, accuracy, and elapsed time.
 - Bengali letters, signs, digits, and common Unicode-normalized nukta forms.
 - Responsive layout with no backend, analytics, external assets, or runtime dependencies.
 
@@ -21,6 +25,7 @@ Shift.
 
 The base keyboard mapping was checked against the
 [Bijoy Ekushe typing page](https://bijoyekushe.net.bd/index.php?action=typing2).
+Visible Bangla key legends and their shifted key sequences are covered by tests.
 
 ## Practice sample data
 
