@@ -800,6 +800,10 @@ h2 {
   display: block;
 }
 
+.keyboard-visual.is-both .keycap-duplicate-label .keycap-bangla-legend {
+  display: none;
+}
+
 .keycap-shift {
   max-width: 82px;
   flex: 1.7;
