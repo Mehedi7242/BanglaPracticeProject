@@ -21,13 +21,11 @@ The base keyboard mapping was checked against the
 
 ## Practice sample data
 
-`data/practice-samples.json` contains original Bangla sentences for future
-practice selection or API integration. The dataset uses a versioned top-level
-schema (`schemaVersion`, `language`, and `samples`); each sample has a stable
-`id`, `difficulty`, `topic`, `text`, and `focus` tags.
-
-The app does not load this file dynamically yet. It is sample data for the
-planned API-backed exercise flow.
+`data/practice-samples.json` contains original Bangla sentences at beginner,
+intermediate, and advanced levels. Use **নতুন বাক্য** to cycle through the
+samples; you can also edit the sample text yourself. The dataset uses a
+versioned top-level schema (`schemaVersion`, `language`, and `samples`); each
+sample has an `id`, `difficulty`, `topic`, `text`, and `focus` tags.
 
 ## Run locally
 

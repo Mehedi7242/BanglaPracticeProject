@@ -38,6 +38,20 @@
       "focus": ["basic-letters", "spaces"]
     },
     {
+      "id": "bn-beginner-006",
+      "difficulty": "beginner",
+      "topic": "daily-life",
+      "text": "প্রতিদিন সকালে আমি কিছু সময় বাংলা পড়ি এবং নতুন শব্দ লিখি।",
+      "focus": ["basic-letters", "spaces", "vowel-signs"]
+    },
+    {
+      "id": "bn-beginner-007",
+      "difficulty": "beginner",
+      "topic": "daily-life",
+      "text": "আমার পরিবার সন্ধ্যায় একসঙ্গে বসে গল্প করে এবং চা পান করে।",
+      "focus": ["basic-letters", "spaces", "vowel-signs"]
+    },
+    {
       "id": "bn-intermediate-001",
       "difficulty": "intermediate",
       "topic": "nature",
@@ -73,6 +87,27 @@
       "focus": ["conjuncts", "vowel-signs"]
     },
     {
+      "id": "bn-intermediate-006",
+      "difficulty": "intermediate",
+      "topic": "typing",
+      "text": "প্রতিদিন অল্প সময় করে অনুশীলন করলে বাংলা টাইপিংয়ের গতি ও নির্ভুলতা ধীরে ধীরে বাড়ে।",
+      "focus": ["conjuncts", "vowel-signs", "spaces"]
+    },
+    {
+      "id": "bn-intermediate-007",
+      "difficulty": "intermediate",
+      "topic": "learning",
+      "text": "নতুন কোনো বাক্য টাইপ করার আগে শব্দগুলোর গঠন বুঝে নিলে ভুল কম হয় এবং আত্মবিশ্বাস বাড়ে।",
+      "focus": ["conjuncts", "nukta-letters", "vowel-signs"]
+    },
+    {
+      "id": "bn-intermediate-008",
+      "difficulty": "intermediate",
+      "topic": "reading",
+      "text": "বিদ্যালয়ের পাঠাগারে শিক্ষার্থীরা মনোযোগ দিয়ে গল্পের বই পড়ে এবং প্রিয় অংশগুলো খাতায় লিখে রাখে।",
+      "focus": ["conjuncts", "vowel-signs", "spaces"]
+    },
+    {
       "id": "bn-advanced-001",
       "difficulty": "advanced",
       "topic": "nature",
@@ -106,6 +141,41 @@
       "topic": "learning",
       "text": "নতুন শব্দের সঙ্গে পরিচিতি বাড়লে বাংলা লেখার দক্ষতাও উন্নত হয়।",
       "focus": ["nukta-letters", "vowel-signs"]
+    },
+    {
+      "id": "bn-advanced-006",
+      "difficulty": "advanced",
+      "topic": "typing",
+      "text": "যুক্তবর্ণে গঠিত দীর্ঘ শব্দগুলো ধৈর্য ধরে বারবার লিখলে আঙুলের নিয়ন্ত্রণ বাড়ে এবং টাইপের ভুল কমে যায়।",
+      "focus": ["conjuncts", "nukta-letters", "vowel-signs"]
+    },
+    {
+      "id": "bn-advanced-007",
+      "difficulty": "advanced",
+      "topic": "learning",
+      "text": "একটি অনুচ্ছেদ নির্ভুলভাবে টাইপ করতে হলে শব্দের বানান খেয়াল করার পাশাপাশি প্রতিটি বিরামচিহ্নও ঠিক জায়গায় বসাতে হয়।",
+      "focus": ["conjuncts", "vowel-signs", "spaces"]
+    },
+    {
+      "id": "bn-advanced-008",
+      "difficulty": "advanced",
+      "topic": "nature",
+      "text": "বর্ষার শেষে নদীর দুই তীরে সবুজ ঘাস জন্মায় এবং দূরের মাঠে কৃষকেরা নতুন ফসলের পরিচর্যা শুরু করেন।",
+      "focus": ["conjuncts", "nukta-letters", "spaces"]
+    },
+    {
+      "id": "bn-advanced-009",
+      "difficulty": "advanced",
+      "topic": "daily-life",
+      "text": "সকালের ব্যস্ততার মাঝেও কয়েক মিনিট মনোযোগ দিয়ে বাংলা অনুশীলন করলে দীর্ঘ বাক্য লেখার আত্মবিশ্বাস তৈরি হয়।",
+      "focus": ["conjuncts", "vowel-signs", "nukta-letters"]
+    },
+    {
+      "id": "bn-advanced-010",
+      "difficulty": "advanced",
+      "topic": "learning",
+      "text": "নিজের অগ্রগতি বুঝতে প্রতিটি অনুশীলনের সময় ও নির্ভুলতা লক্ষ্য করুন এবং কঠিন শব্দগুলো আবার টাইপ করে দেখুন।",
+      "focus": ["conjuncts", "vowel-signs", "spaces"]
     }
   ]
 }

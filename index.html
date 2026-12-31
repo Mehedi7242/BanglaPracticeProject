@@ -45,8 +45,11 @@
         <label class="field-label" for="sample-text">আপনার নমুনা বাক্য</label>
         <textarea id="sample-text" class="sample-input" rows="2" lang="bn" spellcheck="false">আমি বাংলা টাইপিং শিখছি।</textarea>
         <div class="sample-footer">
-          <span>বাক্যটি নিজের মতো করে লিখুন</span>
-          <button id="start-button" class="start-button" type="button">অনুশীলন শুরু করুন <span aria-hidden="true">→</span></button>
+          <span>নিজের বাক্য লিখুন অথবা নতুন নমুনা নিন</span>
+          <div class="sample-actions">
+            <button id="change-sample-button" class="text-button sample-change-button" type="button" disabled>নতুন বাক্য</button>
+            <button id="start-button" class="start-button" type="button">অনুশীলন শুরু করুন <span aria-hidden="true">→</span></button>
+          </div>
         </div>
 
         <div class="stats" aria-label="অনুশীলনের পরিসংখ্যান">

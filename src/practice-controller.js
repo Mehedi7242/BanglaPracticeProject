@@ -52,8 +52,11 @@ export function initializePractice() {
   const practiceMessage = document.querySelector("#practice-message");
   const startButton = document.querySelector("#start-button");
   const resetButton = document.querySelector("#reset-button");
+  const changeSampleButton = document.querySelector("#change-sample-button");
 
   let targetCharacters = [];
+  let practiceSamples = [];
+  let selectedSampleIndex = -1;
   let timerStartedAt = null;
   let timerInterval = null;
 
@@ -170,8 +173,49 @@ export function initializePractice() {
     if (focusPracticeInput) practiceInput.focus();
   }
 
+  async function loadPracticeSamples() {
+    try {
+      const response = await fetch(new URL("../data/practice-samples.json", import.meta.url));
+      if (!response.ok) {
+        throw new Error(`Practice samples request failed with status ${response.status}`);
+      }
+
+      const dataset = await response.json();
+      const hasValidSamples = dataset
+        && dataset.schemaVersion === 1
+        && dataset.language === "bn"
+        && Array.isArray(dataset.samples)
+        && dataset.samples.length > 0
+        && dataset.samples.every((sample) => sample
+          && typeof sample.id === "string"
+          && typeof sample.difficulty === "string"
+          && typeof sample.topic === "string"
+          && typeof sample.text === "string"
+          && sample.text.trim().length > 0
+          && Array.isArray(sample.focus));
+
+      if (!hasValidSamples) {
+        throw new Error("Practice samples dataset has an invalid format");
+      }
+
+      practiceSamples = dataset.samples;
+      changeSampleButton.disabled = false;
+    } catch (error) {
+      console.error("Unable to load practice samples.", error);
+      changeSampleButton.textContent = "নমুনা লোড হয়নি";
+      changeSampleButton.title = "নমুনা লোড করা যায়নি। নিজের বাক্য লিখে অনুশীলন করুন।";
+    }
+  }
+
   startButton.addEventListener("click", () => resetPractice());
   resetButton.addEventListener("click", () => resetPractice());
+  changeSampleButton.addEventListener("click", () => {
+    if (practiceSamples.length === 0) return;
+
+    selectedSampleIndex = (selectedSampleIndex + 1) % practiceSamples.length;
+    sampleInput.value = practiceSamples[selectedSampleIndex].text;
+    resetPractice(false);
+  });
   practiceInput.addEventListener("input", updatePractice);
   sampleInput.addEventListener("input", () => practiceMessage.classList.remove("is-error"));
   keyboardLayoutSwitch.addEventListener("change", (event) => {
@@ -183,4 +227,5 @@ export function initializePractice() {
   });
 
   resetPractice(false);
+  loadPracticeSamples();
 }

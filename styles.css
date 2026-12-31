@@ -246,6 +246,22 @@ h2 {
   font-size: 10px;
 }
 
+.sample-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.sample-change-button {
+  padding-right: 0;
+  white-space: nowrap;
+}
+
+.sample-change-button:disabled {
+  cursor: wait;
+}
+
 .start-button {
   display: inline-flex;
   align-items: center;
@@ -922,8 +938,14 @@ h2 {
 
   .sample-footer {
     align-items: flex-start;
+    flex-wrap: wrap;
     gap: 8px;
     padding-top: 10px;
+  }
+
+  .sample-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .start-button {
