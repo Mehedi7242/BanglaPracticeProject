@@ -1,4 +1,5 @@
 import { getWordKeySequence, splitGraphemes } from "./bijoy.js";
+import { translateBijoyInput } from "./bijoy-input.js";
 import {
   renderKeyHint,
   renderTarget,
@@ -39,6 +40,11 @@ export function initializePractice() {
   const sampleInput = document.querySelector("#sample-text");
   const practiceInput = document.querySelector("#practice-input");
   const targetText = document.querySelector("#target-text");
+  const bijoyInputMode = document.querySelector("#bijoy-input-mode");
+  const bijoyPracticeInput = document.querySelector("#bijoy-practice-input");
+  const bijoyPreview = document.querySelector("#bijoy-preview");
+  const bijoyOutput = document.querySelector("#bijoy-output");
+  const bijoyHelp = document.querySelector("#bijoy-help");
   const nextCharacter = document.querySelector("#next-character");
   const keyHint = document.querySelector("#key-hint");
   const keyboardVisual = document.querySelector("#keyboard-visual");
@@ -86,6 +92,14 @@ export function initializePractice() {
     }
   }
 
+  function getTypedText() {
+    if (!bijoyInputMode.checked) return practiceInput.value;
+
+    const translatedText = translateBijoyInput(bijoyPracticeInput.value);
+    bijoyOutput.textContent = translatedText || "—";
+    return translatedText;
+  }
+
   function renderHints(typedCharacters) {
     const activeWord = getActiveWordRange(targetCharacters, typedCharacters);
     const wordText = activeWord
@@ -112,7 +126,7 @@ export function initializePractice() {
   }
 
   function updatePractice() {
-    const typedCharacters = splitGraphemes(practiceInput.value);
+    const typedCharacters = splitGraphemes(getTypedText());
     const comparedLength = Math.min(typedCharacters.length, targetCharacters.length);
     let correctCount = 0;
 
@@ -151,13 +165,17 @@ export function initializePractice() {
       practiceMessage.classList.remove("is-complete");
       practiceMessage.textContent = typedCharacters.length > targetCharacters.length
         ? "নমুনার চেয়ে বেশি টাইপ হয়েছে — অতিরিক্ত অংশ মুছে আবার চেষ্টা করুন।"
-        : "বাংলা ইনপুট দিয়ে টাইপ করুন; ভুল অক্ষরগুলো রঙে চিহ্নিত হবে।";
+        : bijoyInputMode.checked
+          ? "Bijoy key দিয়ে টাইপ করুন; বাংলা আউটপুটের ভুলগুলো রঙে চিহ্নিত হবে।"
+          : "বাংলা ইনপুট দিয়ে টাইপ করুন; ভুল অক্ষরগুলো রঙে চিহ্নিত হবে।";
     }
   }
 
   function resetPractice(focusPracticeInput = true) {
     targetCharacters = splitGraphemes(sampleInput.value.trim());
     practiceInput.value = "";
+    bijoyPracticeInput.value = "";
+    bijoyOutput.textContent = "—";
     timerStartedAt = null;
     stopTimer();
     setElapsedTime();
@@ -216,7 +234,20 @@ export function initializePractice() {
     sampleInput.value = practiceSamples[selectedSampleIndex].text;
     resetPractice(false);
   });
+  bijoyInputMode.addEventListener("change", () => {
+    const useBijoyInput = bijoyInputMode.checked;
+    practiceInput.hidden = useBijoyInput;
+    bijoyPracticeInput.hidden = !useBijoyInput;
+    bijoyPreview.hidden = !useBijoyInput;
+    bijoyHelp.hidden = !useBijoyInput;
+    timerStartedAt = null;
+    stopTimer();
+    setElapsedTime();
+    updatePractice();
+    (useBijoyInput ? bijoyPracticeInput : practiceInput).focus();
+  });
   practiceInput.addEventListener("input", updatePractice);
+  bijoyPracticeInput.addEventListener("input", updatePractice);
   sampleInput.addEventListener("input", () => practiceMessage.classList.remove("is-error"));
   keyboardLayoutSwitch.addEventListener("change", (event) => {
     const selectedOption = event.target;

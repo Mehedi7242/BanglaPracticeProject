@@ -155,6 +155,18 @@ export function getWordKeySequence(targetCharacters, range) {
   return { strokes, hasUnmappedCharacter };
 }
 
+export function getBijoyCharacterSequences() {
+  const characters = new Set([
+    ...Object.keys(bijoyKeyMap),
+    ...Object.keys(bijoyGraphemeKeyMap)
+  ]);
+
+  return Array.from(characters, (character) => ({
+    character,
+    strokes: getKeySequence(character).strokes
+  }));
+}
+
 export function formatKeySequence(strokes, compact = false) {
   const arrow = compact ? "→" : " → ";
   return strokes

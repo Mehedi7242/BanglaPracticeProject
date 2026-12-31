@@ -506,6 +506,24 @@ h2 {
   color: #9aa198;
 }
 
+.input-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #738075;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.input-mode-toggle input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
 .practice-input {
   width: 100%;
   min-height: 123px;
@@ -521,6 +539,38 @@ h2 {
   font-size: clamp(14px, 1vw, 16px);
   line-height: 1.9;
   transition: border-color .2s, box-shadow .2s;
+}
+
+.bijoy-preview {
+  min-height: 123px;
+  flex: 1;
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid #e9ece5;
+  border-radius: 7px;
+  background: white;
+}
+
+.bijoy-preview-label {
+  color: #8a928a;
+  font-size: 10px;
+}
+
+.bijoy-output {
+  min-height: 72px;
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bijoy-help {
+  margin: 7px 0 0;
+  color: #929990;
+  font-size: 9px;
+  line-height: 1.6;
 }
 
 .practice-message {

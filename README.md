@@ -7,14 +7,17 @@ keyboard to find the corresponding keys.
 ## Features
 
 - Editable sample text and live typing feedback.
+- Optional Bijoy English-key input with live Bangla output; a system Bangla keyboard is not required in this mode.
 - Word-level Bijoy key sequences that remain visible until the word is correct.
 - A physical-style keyboard with English, Bangla, and combined key-label views.
 - Current and upcoming key highlights, progress, accuracy, and elapsed time.
 - Bengali letters, signs, digits, and common Unicode-normalized nukta forms.
 - Responsive layout with no backend, analytics, external assets, or runtime dependencies.
 
-The app guides typing using the standard Bijoy base layout. Enable a compatible
-Bangla input method on your device to enter text in the practice field.
+The app guides typing using the standard Bijoy base layout. Enter Bangla with a
+compatible input method, or enable **English keys (Bijoy)** to type the same
+Bijoy sequences shown in the hints. Use uppercase letters for keys that require
+Shift.
 
 The base keyboard mapping was checked against the
 [Bijoy Ekushe typing page](https://bijoyekushe.net.bd/index.php?action=typing2).
@@ -47,6 +50,8 @@ node --check app.js
 node --check src/bijoy.js
 node --check src/practice-ui.js
 node --check src/practice-controller.js
+node --check src/bijoy-input.js
+node --test tests/bijoy-input.test.js
 ```
 
 ## Publish with GitHub Pages
@@ -73,8 +78,10 @@ Practice text is processed in the browser and is not sent to a server.
 - `styles.css` — responsive styles and keyboard appearance.
 - `app.js` — small JavaScript module entry point.
 - `src/bijoy.js` — Bijoy mappings, grapheme handling, and key sequences.
+- `src/bijoy-input.js` — converts Bijoy English-key strokes into Bangla text.
 - `src/practice-controller.js` — practice state, timing, and event wiring.
 - `src/practice-ui.js` — rendering for prompts, hints, and keyboard highlights.
+- `tests/bijoy-input.test.js` — focused tests for English-key conversion.
 - `data/practice-samples.json` — starter practice text dataset.
 - `LICENSE` — MIT license.
 

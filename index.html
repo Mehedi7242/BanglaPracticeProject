@@ -95,9 +95,18 @@
           <section class="input-panel" aria-labelledby="input-heading">
             <div class="panel-heading">
               <h3 id="input-heading">আপনার টাইপিং</h3>
-              <span class="keyboard-label">বাংলা ইনপুট চালু রাখুন</span>
+              <label class="input-mode-toggle" for="bijoy-input-mode">
+                <input id="bijoy-input-mode" type="checkbox" aria-controls="bijoy-practice-input bijoy-preview">
+                <span>English keys (Bijoy)</span>
+              </label>
             </div>
             <textarea id="practice-input" class="practice-input" rows="5" lang="bn" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="এখানে বাংলা টাইপ করুন…" aria-label="এখানে বাংলা টাইপ করুন"></textarea>
+            <textarea id="bijoy-practice-input" class="practice-input" rows="5" lang="en" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Bijoy keys লিখুন, যেমন j = ক…" aria-label="Bijoy English keys দিয়ে টাইপ করুন" hidden></textarea>
+            <div id="bijoy-preview" class="bijoy-preview" lang="bn" hidden>
+              <span class="bijoy-preview-label">বাংলা আউটপুট</span>
+              <p id="bijoy-output" class="bijoy-output">—</p>
+            </div>
+            <p id="bijoy-help" class="bijoy-help" hidden>ইঙ্গিতের ক্রমে English keys চাপুন। Shift দরকার হলে বড় হাতের অক্ষর লিখুন, যেমন Shift + N-এর জন্য N।</p>
             <p id="practice-message" class="practice-message" aria-live="polite">শুরু করতে উপরের বাক্যটি অনুশীলন করুন।</p>
           </section>
         </div>
