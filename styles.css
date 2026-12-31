@@ -1,0 +1,986 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2b24;
+  --muted: #788179;
+  --green: #266d50;
+  --green-dark: #1d573f;
+  --green-soft: #eaf3e9;
+  --paper: #fffefa;
+  --canvas: #f5f7ef;
+  --line: #e7e9df;
+  font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(226, 236, 214, .58), transparent 25rem),
+    var(--canvas);
+  color: var(--ink);
+  font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  width: min(1280px, calc(100% - 64px));
+  height: clamp(68px, 5vw, 84px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(37, 61, 43, .08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.7px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--green);
+  color: white;
+  font-family: "Noto Sans Bengali", sans-serif;
+  font-size: 21px;
+}
+
+.brand-accent {
+  color: var(--green);
+}
+
+.topbar-note,
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #647168;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #72a77a;
+  box-shadow: 0 0 0 3px rgba(114, 167, 122, .12);
+}
+
+.page-shell {
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.intro {
+  display: flex;
+  min-height: clamp(232px, 18vw, 300px);
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 18px 26px;
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 9px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(29px, 4vw, 40px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.04em;
+}
+
+h1 span {
+  color: var(--green);
+}
+
+.intro-copy {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.intro-badge {
+  position: relative;
+  display: flex;
+  width: 175px;
+  height: 146px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 55px;
+  border: 1px solid rgba(60, 106, 73, .13);
+  border-radius: 47% 53% 54% 46% / 49% 45% 55% 51%;
+  background: rgba(233, 241, 225, .63);
+  transform: rotate(4deg);
+}
+
+.badge-spark {
+  position: absolute;
+  top: 17px;
+  right: 24px;
+  color: #a4bb85;
+  font-size: 20px;
+}
+
+.badge-bangla {
+  color: var(--green);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.badge-caption {
+  margin-top: 7px;
+  color: #798879;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.practice-card {
+  padding: clamp(26px, 2.4vw, 40px);
+  border: 1px solid rgba(39, 68, 47, .08);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 12px 40px rgba(36, 55, 39, .06);
+}
+
+.card-heading,
+.panel-heading,
+.sample-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-kicker {
+  margin-bottom: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(19px, 1.5vw, 24px);
+  font-weight: 600;
+}
+
+.text-button {
+  padding: 8px 0 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #7a837b;
+  font-size: 12px;
+}
+
+.text-button:hover {
+  color: var(--green);
+}
+
+.field-label,
+.panel-heading h3 {
+  color: #59645b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.field-label {
+  display: block;
+  margin: 23px 0 8px;
+}
+
+.sample-input {
+  display: block;
+  width: 100%;
+  min-height: 59px;
+  resize: vertical;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  background: #fdfdf9;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.8;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.sample-input:focus,
+.practice-input:focus {
+  border-color: #8db49a;
+  box-shadow: 0 0 0 3px rgba(95, 149, 109, .1);
+}
+
+.sample-footer {
+  min-height: 48px;
+  color: #929990;
+  font-size: 10px;
+}
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--green);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background .2s, transform .2s;
+}
+
+.start-button:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 15px;
+  padding: 17px 0 15px;
+  border-top: 1px solid #eef0e9;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat + .stat {
+  padding-left: 23px;
+  border-left: 1px solid #eef0e9;
+}
+
+.stat-label {
+  color: #8a928a;
+  font-size: 10px;
+}
+
+.stat strong {
+  font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf0e9;
+}
+
+.progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #6a9c71;
+  transition: width .2s ease;
+}
+
+.typing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 22px);
+  margin-top: 23px;
+}
+
+.target-panel,
+.input-panel {
+  min-width: 0;
+  min-height: 226px;
+  padding: clamp(14px, 1.3vw, 22px);
+  border: 1px solid #ebede6;
+  border-radius: 10px;
+}
+
+.target-panel {
+  background: #fafbf7;
+}
+
+.panel-heading {
+  min-height: 20px;
+}
+
+.panel-heading h3 {
+  margin: 0;
+}
+
+.live-label,
+.keyboard-label {
+  font-size: 9px;
+}
+
+.live-label {
+  color: #8c958c;
+}
+
+.live-label .status-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.target-text {
+  min-height: 88px;
+  margin: 19px 0 12px;
+  color: #a7ada5;
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.target-text .correct {
+  color: var(--green);
+}
+
+.target-text .current {
+  border-radius: 3px;
+  background: #e0eddf;
+  color: var(--green-dark);
+}
+
+.target-text .incorrect {
+  border-radius: 3px;
+  background: #fde7df;
+  color: #b94a36;
+}
+
+.next-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid #e9ece4;
+}
+
+.hint-label,
+.upcoming-label {
+  color: #8a938b;
+  font-size: 9px;
+}
+
+.next-character {
+  display: grid;
+  min-width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0 5px;
+  border: 1px solid #dce8dc;
+  border-radius: 6px;
+  background: white;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hint-copy {
+  color: #8a938b;
+  font-size: 9px;
+}
+
+.upcoming-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.upcoming-characters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.upcoming-key-card {
+  display: flex;
+  min-width: 0;
+  min-height: 43px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+  overflow: hidden;
+  border: 1px solid #e8ece4;
+  border-radius: 4px;
+  background: #fff;
+  color: #6c776e;
+  text-align: center;
+}
+
+.upcoming-character-value {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.upcoming-key-value {
+  max-width: 100%;
+  overflow: hidden;
+  color: #899289;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 8px;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming-label {
+  text-align: center;
+}
+
+.english-key-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 9px;
+  color: #818a81;
+  font-size: 9px;
+}
+
+.english-key-hint strong {
+  color: var(--green);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.input-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.keyboard-label {
+  color: #9aa198;
+}
+
+.practice-input {
+  width: 100%;
+  min-height: 123px;
+  flex: 1;
+  resize: vertical;
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid #e9ece5;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  color: var(--ink);
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.9;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.practice-message {
+  margin: 8px 0 0;
+  color: #929990;
+  font-size: 9px;
+}
+
+.practice-message.is-complete {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.practice-message.is-error {
+  color: #b94a36;
+}
+
+.keyboard-guide {
+  margin-top: 15px;
+  padding: 16px 18px 12px;
+  border: 1px solid #ebede6;
+  border-radius: 10px;
+  background: #fafbf7;
+}
+
+.keyboard-guide-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.keyboard-guide-heading h3 {
+  margin: 0;
+  color: #59645b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.keyboard-guide-heading p,
+.keyboard-note {
+  margin: 4px 0 0;
+  color: #929990;
+  font-size: 9px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.keyboard-layout-switch {
+  position: relative;
+  display: grid;
+  width: 228px;
+  min-width: 228px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: #e9eee6;
+}
+
+.keyboard-layout-option {
+  position: relative;
+  z-index: 1;
+  color: #6f7a70;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.keyboard-layout-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.keyboard-layout-option span {
+  display: block;
+  padding: 7px 8px;
+  border-radius: 999px;
+  transition: color .16s;
+}
+
+.keyboard-layout-option input:checked + span {
+  color: #255a3d;
+}
+
+.keyboard-layout-option input:focus-visible + span {
+  outline: 2px solid #6a9c71;
+  outline-offset: 2px;
+}
+
+.keyboard-layout-thumb {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(33.333% - 2px);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(37, 58, 39, .14);
+  transition: transform .18s ease;
+}
+
+.keyboard-layout-switch.is-bangla .keyboard-layout-thumb {
+  transform: translateX(100%);
+}
+
+.keyboard-layout-switch.is-both .keyboard-layout-thumb {
+  transform: translateX(200%);
+}
+
+.keyboard-viewport {
+  width: 100%;
+  min-width: 0;
+  max-width: 880px;
+  overflow-x: auto;
+  margin: 14px auto 0;
+  border-radius: 13px;
+  scrollbar-color: #b7c8b7 #edf1eb;
+  scrollbar-width: thin;
+}
+
+.keyboard-visual {
+  display: grid;
+  max-width: 880px;
+  gap: 7px;
+  margin: 0 auto;
+  padding: 14px;
+  border: 1px solid #d5ddd3;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #edf1eb, #e4e9e2);
+  box-shadow: inset 0 1px 4px rgba(62, 79, 63, .08);
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.keyboard-row-top {
+  padding: 0 2.5%;
+}
+
+.keyboard-row-home {
+  padding: 0 4.5%;
+}
+
+.keyboard-row-bottom {
+  padding: 0 1%;
+}
+
+.keyboard-row-space {
+  gap: 7px;
+  padding: 0 9%;
+}
+
+.keycap {
+  display: grid;
+  min-width: 0;
+  max-width: 62px;
+  height: 43px;
+  flex: 1;
+  place-items: center;
+  padding: 3px 1px;
+  border: 1px solid #d2d9d0;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fff, #f8f9f6);
+  box-shadow: 0 1px 0 rgba(68, 79, 67, .05);
+  color: #667168;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background .16s, color .16s, border-color .16s, box-shadow .16s, transform .16s;
+}
+
+.keycap-wide {
+  max-width: 84px;
+  flex: 1.55;
+}
+
+.keycap-english {
+  display: block;
+  color: #647168;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.keycap-bangla-legend {
+  display: none;
+  color: #46624e;
+  font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
+  font-size: 8px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.keyboard-visual.is-bangla .keycap-english {
+  display: none;
+}
+
+.keyboard-visual.is-bangla .keycap-bangla-legend {
+  display: block;
+}
+
+.keyboard-visual.is-both .keycap-bangla-legend {
+  display: block;
+}
+
+.keyboard-visual.is-both .keycap-english {
+  display: block;
+}
+
+.keycap-shift {
+  max-width: 82px;
+  flex: 1.7;
+  font-size: 9px;
+}
+
+.keycap-punctuation {
+  max-width: 62px;
+  flex: 1;
+}
+
+.keycap-modifier {
+  max-width: 68px;
+  flex: 0 1 7%;
+}
+
+.keycap-space {
+  max-width: none;
+  flex: 1 1 38%;
+  font-size: 9px;
+}
+
+.keycap.is-current {
+  border-color: #6a9c71;
+  border-bottom-width: 1px;
+  background: #dcebdc;
+  box-shadow: 0 2px 0 #a9c5a9, 0 0 0 2px rgba(106, 156, 113, .12);
+  color: #205a3e;
+  font-weight: 700;
+  transform: translateY(2px);
+}
+
+.keycap.is-current .keycap-english,
+.keycap.is-current .keycap-bangla-legend {
+  color: #205a3e;
+}
+
+.keycap.is-following {
+  border-color: #cfdfcf;
+  background: #eef5eb;
+  box-shadow: 0 2px 0 #d9e7d6;
+  color: #55725a;
+}
+
+.keycap.is-following .keycap-english,
+.keycap.is-following .keycap-bangla-legend {
+  color: #55725a;
+}
+
+.keyboard-note {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.keyboard-viewport::-webkit-scrollbar {
+  height: 6px;
+}
+
+.keyboard-viewport::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #b7c8b7;
+}
+
+.page-footer {
+  margin: 20px 0 30px;
+  color: #8d968d;
+  font-size: 10px;
+  text-align: center;
+}
+
+.page-footer p {
+  margin: 6px 0;
+}
+
+.page-footer a {
+  color: var(--green);
+  text-underline-offset: 2px;
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .typing-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .target-panel,
+  .input-panel {
+    min-height: 0;
+  }
+
+  .target-panel {
+    padding: 20px;
+  }
+
+  .input-panel {
+    min-height: 220px;
+    padding: 20px;
+  }
+
+  .keyboard-visual {
+    min-width: 660px;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar,
+  .page-shell {
+    width: min(100% - 32px, 540px);
+  }
+
+  .intro {
+    min-height: 205px;
+    padding: 24px 4px;
+  }
+
+  .intro-badge {
+    width: 135px;
+    height: 120px;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  .practice-card {
+    padding: 23px 20px;
+  }
+
+  .typing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .target-panel,
+  .input-panel {
+    min-height: 205px;
+  }
+
+  .upcoming-characters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .keyboard-visual {
+    gap: 5px;
+    padding: 10px;
+    min-width: 660px;
+  }
+
+  .keyboard-row {
+    gap: 3px;
+  }
+
+  .keyboard-layout-switch {
+    width: 204px;
+    min-width: 204px;
+  }
+
+  .keycap {
+    height: 38px;
+    border-radius: 5px;
+  }
+
+  .keycap-english,
+  .keycap-bangla-legend {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 450px) {
+  .topbar {
+    height: 64px;
+  }
+
+  .topbar-note {
+    font-size: 10px;
+  }
+
+  .intro-badge {
+    display: none;
+  }
+
+  .intro {
+    min-height: 180px;
+  }
+
+  .practice-card {
+    padding: 20px 15px;
+  }
+
+  .sample-footer {
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .start-button {
+    flex-shrink: 0;
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .stat + .stat {
+    padding-left: 14px;
+  }
+
+  .keyboard-guide {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .keyboard-guide-heading {
+    flex-wrap: wrap;
+  }
+
+  .keyboard-visual {
+    gap: 3px;
+    padding: 7px;
+  }
+
+  .keyboard-row {
+    gap: 2px;
+  }
+
+  .keycap {
+    height: 33px;
+    border-radius: 4px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .keycap-english,
+  .keycap-bangla-legend {
+    font-size: 6px;
+  }
+
+  .keycap-shift {
+    font-size: 6px;
+  }
+
+  .keycap-wide {
+    font-size: 6px;
+  }
+
+  .keyboard-layout-switch {
+    width: min(100%, 228px);
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  .keyboard-layout-option {
+    font-size: 9px;
+  }
+}

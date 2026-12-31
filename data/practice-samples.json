@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "language": "bn",
+  "samples": [
+    {
+      "id": "bn-beginner-001",
+      "difficulty": "beginner",
+      "topic": "daily-life",
+      "text": "আমি বাংলা লিখি।",
+      "focus": ["basic-letters", "spaces"]
+    },
+    {
+      "id": "bn-beginner-002",
+      "difficulty": "beginner",
+      "topic": "learning",
+      "text": "আমি প্রতিদিন অনুশীলন করি।",
+      "focus": ["basic-letters", "spaces"]
+    },
+    {
+      "id": "bn-beginner-003",
+      "difficulty": "beginner",
+      "topic": "nature",
+      "text": "আজ আকাশ পরিষ্কার।",
+      "focus": ["basic-letters", "vowel-signs"]
+    },
+    {
+      "id": "bn-beginner-004",
+      "difficulty": "beginner",
+      "topic": "daily-life",
+      "text": "আমার বইটি নতুন।",
+      "focus": ["basic-letters", "vowel-signs"]
+    },
+    {
+      "id": "bn-beginner-005",
+      "difficulty": "beginner",
+      "topic": "learning",
+      "text": "আমরা ধীরে ধীরে শিখি।",
+      "focus": ["basic-letters", "spaces"]
+    },
+    {
+      "id": "bn-intermediate-001",
+      "difficulty": "intermediate",
+      "topic": "nature",
+      "text": "বৃষ্টির পরে আকাশে রংধনু দেখা যায়।",
+      "focus": ["vowel-signs", "nukta-letters"]
+    },
+    {
+      "id": "bn-intermediate-002",
+      "difficulty": "intermediate",
+      "topic": "typing",
+      "text": "প্রতিদিন অল্প সময় অনুশীলন করলে গতি বাড়ে।",
+      "focus": ["conjuncts", "vowel-signs"]
+    },
+    {
+      "id": "bn-intermediate-003",
+      "difficulty": "intermediate",
+      "topic": "learning",
+      "text": "ভুল হলে শব্দটি আবার মনোযোগ দিয়ে লিখুন।",
+      "focus": ["vowel-signs", "spaces"]
+    },
+    {
+      "id": "bn-intermediate-004",
+      "difficulty": "intermediate",
+      "topic": "nature",
+      "text": "নদীর ধারে একটি ছোট গ্রাম আছে।",
+      "focus": ["basic-letters", "spaces"]
+    },
+    {
+      "id": "bn-intermediate-005",
+      "difficulty": "intermediate",
+      "topic": "typing",
+      "text": "বাংলা টাইপে ধৈর্য ও নিয়মিত চর্চা জরুরি।",
+      "focus": ["conjuncts", "vowel-signs"]
+    },
+    {
+      "id": "bn-advanced-001",
+      "difficulty": "advanced",
+      "topic": "nature",
+      "text": "শীতের সকালে কুয়াশা ধীরে ধীরে সরে যায়।",
+      "focus": ["nukta-letters", "vowel-signs"]
+    },
+    {
+      "id": "bn-advanced-002",
+      "difficulty": "advanced",
+      "topic": "typing",
+      "text": "যুক্তবর্ণ ও কারচিহ্ন ঠিকভাবে লিখলে শব্দের গঠন স্পষ্ট থাকে।",
+      "focus": ["conjuncts", "vowel-signs"]
+    },
+    {
+      "id": "bn-advanced-003",
+      "difficulty": "advanced",
+      "topic": "learning",
+      "text": "দ্রুত টাইপ করার আগে প্রতিটি অক্ষর নির্ভুলভাবে লেখার অভ্যাস গড়ুন।",
+      "focus": ["conjuncts", "nukta-letters"]
+    },
+    {
+      "id": "bn-advanced-004",
+      "difficulty": "advanced",
+      "topic": "typing",
+      "text": "মনোযোগ ধরে রেখে লিখলে গতি এবং নির্ভুলতা দুটোই বাড়ে।",
+      "focus": ["conjuncts", "vowel-signs"]
+    },
+    {
+      "id": "bn-advanced-005",
+      "difficulty": "advanced",
+      "topic": "learning",
+      "text": "নতুন শব্দের সঙ্গে পরিচিতি বাড়লে বাংলা লেখার দক্ষতাও উন্নত হয়।",
+      "focus": ["nukta-letters", "vowel-signs"]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ef">
+    <meta name="description" content="Practice Bangla typing with live Bijoy key hints, progress tracking, and a visual keyboard.">
+    <meta name="author" content="Mehedi7242">
+    <title>BanglaType — বাংলা টাইপিং অনুশীলন</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="BanglaType home">
+        <span class="brand-mark" aria-hidden="true">ব</span>
+        <span>Bangla<span class="brand-accent">Type</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> বাংলা টাইপিং অনুশীলন</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ধীরে ধীরে, নির্ভুলভাবে</p>
+          <h1>বাংলা টাইপিংয়ে<br><span>আরও সাবলীল</span> হোন।</h1>
+          <p class="intro-copy">নিজের বাক্য বেছে নিন, দেখে দেখে টাইপ করুন, আর প্রতিটি অক্ষরে এগিয়ে যান।</p>
+        </div>
+        <div class="intro-badge" aria-hidden="true">
+          <span class="badge-spark">✳</span>
+          <span class="badge-bangla">অ আ ক খ</span>
+          <span class="badge-caption">আপনার অনুশীলন<br>আপনার গতিতে</span>
+        </div>
+      </section>
+
+      <section class="practice-card" aria-label="বাংলা টাইপিং অনুশীলন">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">আজকের অনুশীলন</p>
+            <h2>একটি বাক্য টাইপ করুন</h2>
+          </div>
+          <button class="text-button" id="reset-button" type="button">↺ <span>আবার শুরু</span></button>
+        </div>
+
+        <label class="field-label" for="sample-text">আপনার নমুনা বাক্য</label>
+        <textarea id="sample-text" class="sample-input" rows="2" lang="bn" spellcheck="false">আমি বাংলা টাইপিং শিখছি।</textarea>
+        <div class="sample-footer">
+          <span>বাক্যটি নিজের মতো করে লিখুন</span>
+          <button id="start-button" class="start-button" type="button">অনুশীলন শুরু করুন <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="stats" aria-label="অনুশীলনের পরিসংখ্যান">
+          <div class="stat">
+            <span class="stat-label">অগ্রগতি</span>
+            <strong id="progress-value">০%</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">নির্ভুলতা</span>
+            <strong id="accuracy-value">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">সময়</span>
+            <strong id="time-value">০০:০০</strong>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="অনুশীলনের অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progress-bar"></span>
+        </div>
+
+        <div class="typing-grid">
+          <section class="target-panel" aria-labelledby="target-heading">
+            <div class="panel-heading">
+              <h3 id="target-heading">টাইপ করার বাক্য</h3>
+              <span class="live-label"><span class="status-dot"></span> লাইভ</span>
+            </div>
+            <p id="target-text" class="target-text" lang="bn"></p>
+            <div class="next-hint">
+              <span class="hint-label">চলতি শব্দ</span>
+              <span id="next-character" class="next-character" lang="bn">—</span>
+              <span class="hint-copy">শব্দটি ঠিক না হওয়া পর্যন্ত কী-গুলো থাকবে</span>
+            </div>
+            <div class="english-key-hint">
+              <span>Bijoy English keys</span>
+              <strong id="key-hint">—</strong>
+            </div>
+            <div class="upcoming-row">
+              <span class="upcoming-label">পরবর্তী ৬টি অক্ষর ও কী</span>
+              <div id="upcoming-characters" class="upcoming-characters" lang="bn" aria-label="পরের অক্ষরগুলো"></div>
+            </div>
+          </section>
+
+          <section class="input-panel" aria-labelledby="input-heading">
+            <div class="panel-heading">
+              <h3 id="input-heading">আপনার টাইপিং</h3>
+              <span class="keyboard-label">বাংলা ইনপুট চালু রাখুন</span>
+            </div>
+            <textarea id="practice-input" class="practice-input" rows="5" lang="bn" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="এখানে বাংলা টাইপ করুন…" aria-label="এখানে বাংলা টাইপ করুন"></textarea>
+            <p id="practice-message" class="practice-message" aria-live="polite">শুরু করতে উপরের বাক্যটি অনুশীলন করুন।</p>
+          </section>
+        </div>
+
+        <section class="keyboard-guide" aria-labelledby="keyboard-heading">
+          <div class="keyboard-guide-heading">
+            <div>
+              <h3 id="keyboard-heading">Bijoy keyboard</h3>
+              <p>গাঢ় সবুজে প্রথম কী, হালকা সবুজে পরের কী-গুলো</p>
+            </div>
+            <fieldset class="keyboard-layout-switch">
+              <legend class="visually-hidden">Keyboard labels</legend>
+              <label class="keyboard-layout-option">
+                <input type="radio" name="keyboard-display" value="english" checked>
+                <span>English</span>
+              </label>
+              <label class="keyboard-layout-option">
+                <input type="radio" name="keyboard-display" value="bangla">
+                <span>বাংলা</span>
+              </label>
+              <label class="keyboard-layout-option">
+                <input type="radio" name="keyboard-display" value="both">
+                <span>Both</span>
+              </label>
+              <span class="keyboard-layout-thumb" aria-hidden="true"></span>
+            </fieldset>
+          </div>
+          <div class="keyboard-viewport">
+            <div id="keyboard-visual" class="keyboard-visual" role="img" aria-label="Bijoy English keyboard; current key highlighted">
+              <div class="keyboard-row keyboard-row-number">
+              <kbd class="keycap keycap-wide" aria-hidden="true"><span class="keycap-english">~</span><span class="keycap-bangla-legend">—</span></kbd>
+              <kbd class="keycap" data-key="1"><span class="keycap-english">1</span><span class="keycap-bangla-legend">১ / !</span></kbd>
+              <kbd class="keycap" data-key="2"><span class="keycap-english">2</span><span class="keycap-bangla-legend">২ / @</span></kbd>
+              <kbd class="keycap" data-key="3"><span class="keycap-english">3</span><span class="keycap-bangla-legend">৩ / #</span></kbd>
+              <kbd class="keycap" data-key="4"><span class="keycap-english">4</span><span class="keycap-bangla-legend">৪ / ৳</span></kbd>
+              <kbd class="keycap" data-key="5"><span class="keycap-english">5</span><span class="keycap-bangla-legend">৫ / %</span></kbd>
+              <kbd class="keycap" data-key="6"><span class="keycap-english">6</span><span class="keycap-bangla-legend">৬ / ÷</span></kbd>
+              <kbd class="keycap" data-key="7"><span class="keycap-english">7</span><span class="keycap-bangla-legend">৭ / ঁ</span></kbd>
+              <kbd class="keycap" data-key="8"><span class="keycap-english">8</span><span class="keycap-bangla-legend">৮ / ×</span></kbd>
+              <kbd class="keycap" data-key="9"><span class="keycap-english">9</span><span class="keycap-bangla-legend">৯ / (</span></kbd>
+              <kbd class="keycap" data-key="0"><span class="keycap-english">0</span><span class="keycap-bangla-legend">০ / )</span></kbd>
+              <kbd class="keycap" data-key="-"><span class="keycap-english">-</span><span class="keycap-bangla-legend">- / _</span></kbd>
+              <kbd class="keycap" data-key="="><span class="keycap-english">=</span><span class="keycap-bangla-legend">= / +</span></kbd>
+              <kbd class="keycap keycap-wide"><span class="keycap-english">Backspace</span><span class="keycap-bangla-legend">Backspace</span></kbd>
+            </div>
+            <div class="keyboard-row keyboard-row-top">
+              <kbd class="keycap keycap-wide"><span class="keycap-english">Tab</span><span class="keycap-bangla-legend">Tab</span></kbd>
+              <kbd class="keycap" data-key="Q"><span class="keycap-english">Q</span><span class="keycap-bangla-legend">ঙ / ং</span></kbd>
+              <kbd class="keycap" data-key="W"><span class="keycap-english">W</span><span class="keycap-bangla-legend">য / য়</span></kbd>
+              <kbd class="keycap" data-key="E"><span class="keycap-english">E</span><span class="keycap-bangla-legend">ড / ঢ</span></kbd>
+              <kbd class="keycap" data-key="R"><span class="keycap-english">R</span><span class="keycap-bangla-legend">প / ফ</span></kbd>
+              <kbd class="keycap" data-key="T"><span class="keycap-english">T</span><span class="keycap-bangla-legend">ট / ঠ</span></kbd>
+              <kbd class="keycap" data-key="Y"><span class="keycap-english">Y</span><span class="keycap-bangla-legend">চ / ছ</span></kbd>
+              <kbd class="keycap" data-key="U"><span class="keycap-english">U</span><span class="keycap-bangla-legend">জ / ঝ</span></kbd>
+              <kbd class="keycap" data-key="I"><span class="keycap-english">I</span><span class="keycap-bangla-legend">হ / ঞ</span></kbd>
+              <kbd class="keycap" data-key="O"><span class="keycap-english">O</span><span class="keycap-bangla-legend">গ / ঘ</span></kbd>
+              <kbd class="keycap" data-key="P"><span class="keycap-english">P</span><span class="keycap-bangla-legend">ড় / ঢ়</span></kbd>
+              <kbd class="keycap" data-key="["><span class="keycap-english">[</span><span class="keycap-bangla-legend">[ / {</span></kbd>
+              <kbd class="keycap" data-key="]"><span class="keycap-english">]</span><span class="keycap-bangla-legend">] / }</span></kbd>
+              <kbd class="keycap keycap-punctuation" data-key="BACKSLASH"><span class="keycap-english">\</span><span class="keycap-bangla-legend">ৎ / ঃ</span></kbd>
+            </div>
+            <div class="keyboard-row keyboard-row-home">
+              <kbd class="keycap keycap-wide"><span class="keycap-english">Caps</span><span class="keycap-bangla-legend">Caps</span></kbd>
+              <kbd class="keycap" data-key="A"><span class="keycap-english">A</span><span class="keycap-bangla-legend">ৃ</span></kbd>
+              <kbd class="keycap" data-key="S"><span class="keycap-english">S</span><span class="keycap-bangla-legend">ু / ূ</span></kbd>
+              <kbd class="keycap" data-key="D"><span class="keycap-english">D</span><span class="keycap-bangla-legend">ি / ী</span></kbd>
+              <kbd class="keycap" data-key="F"><span class="keycap-english">F</span><span class="keycap-bangla-legend">া / অ</span></kbd>
+              <kbd class="keycap" data-key="G"><span class="keycap-english">G</span><span class="keycap-bangla-legend">্ / ।</span></kbd>
+              <kbd class="keycap" data-key="H"><span class="keycap-english">H</span><span class="keycap-bangla-legend">ব / ভ</span></kbd>
+              <kbd class="keycap" data-key="J"><span class="keycap-english">J</span><span class="keycap-bangla-legend">ক / খ</span></kbd>
+              <kbd class="keycap" data-key="K"><span class="keycap-english">K</span><span class="keycap-bangla-legend">ত / থ</span></kbd>
+              <kbd class="keycap" data-key="L"><span class="keycap-english">L</span><span class="keycap-bangla-legend">দ / ধ</span></kbd>
+              <kbd class="keycap" data-key=";"><span class="keycap-english">;</span><span class="keycap-bangla-legend">; / :</span></kbd>
+              <kbd class="keycap" data-key="'"><span class="keycap-english">'</span><span class="keycap-bangla-legend">' / "</span></kbd>
+              <kbd class="keycap keycap-wide"><span class="keycap-english">Enter</span><span class="keycap-bangla-legend">Enter</span></kbd>
+            </div>
+            <div class="keyboard-row keyboard-row-bottom">
+              <kbd class="keycap keycap-shift" data-key="SHIFT"><span class="keycap-english">Shift</span><span class="keycap-bangla-legend">Shift</span></kbd>
+              <kbd class="keycap" data-key="Z"><span class="keycap-english">Z</span><span class="keycap-bangla-legend">—</span></kbd>
+              <kbd class="keycap" data-key="X"><span class="keycap-english">X</span><span class="keycap-bangla-legend">ও / ৗ</span></kbd>
+              <kbd class="keycap" data-key="C"><span class="keycap-english">C</span><span class="keycap-bangla-legend">ে / ৈ</span></kbd>
+              <kbd class="keycap" data-key="V"><span class="keycap-english">V</span><span class="keycap-bangla-legend">র / ল</span></kbd>
+              <kbd class="keycap" data-key="B"><span class="keycap-english">B</span><span class="keycap-bangla-legend">ন / ণ</span></kbd>
+              <kbd class="keycap" data-key="N"><span class="keycap-english">N</span><span class="keycap-bangla-legend">স / ষ</span></kbd>
+              <kbd class="keycap" data-key="M"><span class="keycap-english">M</span><span class="keycap-bangla-legend">ম / শ</span></kbd>
+              <kbd class="keycap" data-key=","><span class="keycap-english">,</span><span class="keycap-bangla-legend">, / &lt;</span></kbd>
+              <kbd class="keycap" data-key="."><span class="keycap-english">.</span><span class="keycap-bangla-legend">. / &gt;</span></kbd>
+              <kbd class="keycap" data-key="/"><span class="keycap-english">/</span><span class="keycap-bangla-legend">/ / ?</span></kbd>
+              <kbd class="keycap keycap-shift" data-key="SHIFT"><span class="keycap-english">Shift</span><span class="keycap-bangla-legend">Shift</span></kbd>
+            </div>
+            <div class="keyboard-row keyboard-row-space">
+              <kbd class="keycap keycap-modifier"><span class="keycap-english">Ctrl</span><span class="keycap-bangla-legend">Ctrl</span></kbd>
+              <kbd class="keycap keycap-modifier"><span class="keycap-english">Win</span><span class="keycap-bangla-legend">Win</span></kbd>
+              <kbd class="keycap keycap-modifier"><span class="keycap-english">Alt</span><span class="keycap-bangla-legend">Alt</span></kbd>
+              <kbd class="keycap keycap-space" data-key="SPACE"><span class="keycap-english">Space</span><span class="keycap-bangla-legend">ফাঁকা</span></kbd>
+              <kbd class="keycap keycap-modifier"><span class="keycap-english">Alt</span><span class="keycap-bangla-legend">Alt</span></kbd>
+              <kbd class="keycap keycap-modifier"><span class="keycap-english">Ctrl</span><span class="keycap-bangla-legend">Ctrl</span></kbd>
+            </div>
+            </div>
+          </div>
+          <p class="keyboard-note">কারচিহ্ন ও যুক্তবর্ণের একাধিক কী এখানে ক্রমানুসারে দেখানো হয়। মোবাইলে কিবোর্ড পাশে সরিয়ে দেখুন।</p>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <p>ভুল হলে থামবেন না — পরের অক্ষরেই আবার শুরু।</p>
+        <p>Interested in hiring me? <a href="mailto:mehedi2hasan7@gmail.com">mehedi2hasan7@gmail.com</a></p>
+        <p class="copyright-notice">&copy; 2026 Mehedi7242 · <a href="LICENSE">MIT License</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
